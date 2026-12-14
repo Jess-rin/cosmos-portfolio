@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070914">
+<title>COSMOS — Creative Developer Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#070914;--ink:#f4f4fb;--muted:#9699b2;--line:rgba(255,255,255,.13);--cyan:#75e7ff;--violet:#a58bff;--pink:#ff8bc7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.noise{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}#cosmos3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.ambient{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 0%,rgba(7,9,20,.15) 45%,#070914 100%)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(7,9,20,.8),transparent)}.brand{font-weight:700;letter-spacing:.2em;font-size:15px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:28px;font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#c4c5d4}.navlinks a{transition:color .2s}.navlinks a:hover{color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);padding:8px 12px;border-radius:30px}
+.hero,.content,.footer{position:relative;z-index:2}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 80px;position:relative}.hero-inner{max-width:950px;position:relative;z-index:2}.eyebrow,.mono{font:11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(117,231,255,.25);padding:9px 14px;border-radius:30px;background:rgba(117,231,255,.055)}.pulse{width:6px;height:6px;background:#7bffc5;border-radius:50%;box-shadow:0 0 12px #7bffc5}.hero h1{font-size:clamp(76px,16vw,190px);line-height:.83;letter-spacing:-.095em;margin:34px 0 24px;font-weight:700;background:linear-gradient(115deg,#fff 12%,#a9b6ff 48%,#75e7ff 78%,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}.hero h1 span{display:block;font-size:.29em;letter-spacing:.36em;margin-top:28px;color:#c6c8df;-webkit-text-fill-color:#c6c8df;font-weight:400}.hero p{color:#b4b6ca;font-size:clamp(15px,2vw,19px);line-height:1.7;max-width:570px;margin:0 auto}.hero-actions{display:flex;justify-content:center;gap:13px;margin-top:34px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:40px;padding:14px 21px;font-size:12px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:12px;transition:.25s;cursor:pointer;background:rgba(255,255,255,.035)}.btn.primary{background:var(--ink);color:#090b17;border-color:var(--ink);font-weight:700}.btn:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 10px 35px rgba(117,231,255,.12)}.scrollhint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font:10px 'DM Mono',monospace;color:#8589a4;letter-spacing:.2em;display:flex;align-items:center;gap:12px}.scrollhint:before,.scrollhint:after{content:"";width:35px;height:1px;background:var(--line)}
+.orbit-label{position:absolute;font:10px 'DM Mono',monospace;color:#8f94b4;letter-spacing:.16em}.orbit-label.one{top:25%;left:9%}.orbit-label.two{right:9%;bottom:24%}
+section.content{padding:110px 8vw;position:relative}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.section-head h2{font-size:clamp(38px,7vw,76px);letter-spacing:-.07em;line-height:.95;margin:12px 0 0}.section-head p{color:var(--muted);max-width:330px;line-height:1.7;font-size:14px}.kicker{font:10px 'DM Mono',monospace;letter-spacing:.2em;color:var(--cyan)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:center}.about-copy{font-size:clamp(20px,3vw,31px);line-height:1.45;letter-spacing:-.035em;color:#d9daea}.about-copy em{font-style:normal;color:var(--cyan)}.about-note{font-size:14px;line-height:1.8;color:var(--muted);margin-top:25px;max-width:580px}.orb-card{min-height:350px;border:1px solid var(--line);border-radius:28px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 48%,rgba(117,231,255,.12),transparent 43%),linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.01));display:grid;place-items:center}.orb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 32% 27%,#f3fdff 0%,#9cdeff 8%,#5961b8 34%,#1c204e 65%,#090b1d 80%);box-shadow:inset -22px -18px 40px #03040d,0 0 60px rgba(117,231,255,.25);position:relative;animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-34px -60px;border:1px solid rgba(117,231,255,.45);border-radius:50%;transform:rotate(-25deg)}.orb:after{inset:-50px -78px;transform:rotate(30deg);border-color:rgba(165,139,255,.35)}.orb-caption{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;font:10px 'DM Mono',monospace;color:#a5a9c1;letter-spacing:.1em}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project{min-height:340px;border:1px solid var(--line);border-radius:24px;padding:26px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.015));transition:transform .35s,border-color .35s;isolation:isolate}.project:hover{transform:translateY(-8px) rotateX(2deg);border-color:rgba(117,231,255,.55)}.project:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-75px;top:-80px;z-index:-1;filter:blur(1px);opacity:.8}.project:nth-child(1):before{background:radial-gradient(circle,#5b7cff88,transparent 68%)}.project:nth-child(2):before{background:radial-gradient(circle,#56e7d188,transparent 68%)}.project:nth-child(3):before{background:radial-gradient(circle,#bd77ff88,transparent 68%)}.project:nth-child(4):before{background:radial-gradient(circle,#ff8bc788,transparent 68%)}.project-top{display:flex;justify-content:space-between;color:#9da2bd;font:10px 'DM Mono',monospace;letter-spacing:.12em}.project-icon{font-size:35px;margin:42px 0 20px;filter:drop-shadow(0 0 20px rgba(117,231,255,.4))}.project h3{font-size:29px;letter-spacing:-.05em;margin:0 0 10px}.project p{color:#aeb1c7;line-height:1.65;font-size:13px;max-width:410px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tag{font:9px 'DM Mono',monospace;color:#c9cbe0;border:1px solid var(--line);padding:7px 9px;border-radius:30px}.project-link{position:absolute;right:24px;bottom:24px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--cyan)}
+.skills-wrap{border:1px solid var(--line);border-radius:24px;padding:32px;background:rgba(255,255,255,.025)}.skills{display:flex;flex-wrap:wrap;gap:11px}.skill{padding:13px 17px;border-radius:40px;border:1px solid var(--line);color:#d6d8e9;font-size:13px;transition:.25s}.skill:hover{background:rgba(117,231,255,.1);border-color:var(--cyan);transform:translateY(-3px)}.skill.featured{border-color:rgba(117,231,255,.45);color:var(--cyan)}
+.contact{padding-bottom:140px!important}.contact-box{border:1px solid rgba(117,231,255,.25);border-radius:30px;padding:clamp(30px,6vw,70px);background:radial-gradient(ellipse at 80% 0%,rgba(117,231,255,.12),transparent 45%),rgba(255,255,255,.025);text-align:center}.contact-box h2{font-size:clamp(43px,8vw,92px);letter-spacing:-.08em;line-height:.95;margin:15px 0 20px}.contact-box p{color:var(--muted);max-width:500px;margin:0 auto 28px;line-height:1.7}.footer{padding:25px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#81869f;font:10px 'DM Mono',monospace;letter-spacing:.12em}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}@keyframes shine{to{background-position:200% center}}
+@media(max-width:750px){.nav{padding:17px 6vw}.navlinks{display:none;position:absolute;top:65px;right:6vw;flex-direction:column;gap:18px;padding:22px;background:rgba(10,12,28,.95);border:1px solid var(--line);border-radius:18px}.navlinks.open{display:flex}.menu{display:block}.orbit-label{display:none}.section-head{display:block}.section-head p{margin-top:20px}.about-grid{grid-template-columns:1fr}.orb-card{min-height:290px}.projects{grid-template-columns:1fr}.project{min-height:315px}section.content{padding:85px 6vw}.hero h1{font-size:clamp(72px,20vw,140px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.projects-more{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:24px;color:#8589a4;font:10px 'DM Mono',monospace;letter-spacing:.13em}
+.project-actions{display:flex;gap:8px;position:absolute;right:22px;bottom:22px;z-index:2}
+.project-action{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:rgba(7,9,20,.65);cursor:pointer;color:#dceaff}
+.project-action:hover{border-color:var(--cyan);color:var(--cyan)}
+.admin-launch{position:fixed;right:20px;bottom:20px;z-index:30;border:1px solid rgba(117,231,255,.35);background:rgba(8,12,28,.8);backdrop-filter:blur(15px);border-radius:40px;padding:11px 15px;color:var(--cyan);font:10px 'DM Mono',monospace;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 30px #0005}
+.admin-launch:hover{background:rgba(117,231,255,.12)}
+.modal-backdrop{position:fixed;inset:0;z-index:50;background:rgba(2,3,10,.78);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.admin-modal{width:min(680px,100%);max-height:90vh;overflow:auto;border:1px solid rgba(117,231,255,.28);border-radius:24px;background:#0d1022;padding:25px;box-shadow:0 30px 100px #0009}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.modal-head h3{font-size:24px;margin:0;letter-spacing:-.04em}
+.close-modal{border:1px solid var(--line);background:transparent;border-radius:50%;width:36px;height:36px;cursor:pointer}
+.admin-note{font-size:12px;line-height:1.65;color:#a4a8c0;background:rgba(117,231,255,.06);border:1px solid rgba(117,231,255,.15);padding:12px 14px;border-radius:12px;margin-bottom:18px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-form label{display:grid;gap:7px;font:10px 'DM Mono',monospace;letter-spacing:.1em;color:#aeb3ca}
+.admin-form label.full{grid-column:1/-1}
+.admin-form input,.admin-form textarea,.admin-form select{width:100%;border:1px solid var(--line);border-radius:10px;background:#080b19;color:#f4f4fb;padding:12px;font:13px 'Space Grotesk',sans-serif;outline:none}
+.admin-form input:focus,.admin-form textarea:focus{border-color:var(--cyan)}
+.admin-form textarea{min-height:85px;resize:vertical}
+.admin-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.admin-buttons button{border:1px solid var(--line);background:rgba(255,255,255,.06);padding:11px 15px;border-radius:30px;cursor:pointer;font-size:12px}
+.admin-buttons button.primary-admin{background:var(--cyan);color:#07101a;border-color:var(--cyan);font-weight:700}
+.admin-list{display:grid;gap:8px;margin-top:22px}
+.admin-list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-size:12px}
+.admin-list-item span{color:#b9bdd2}
+.admin-list-item button{border:0;background:transparent;color:var(--cyan);cursor:pointer;font-size:12px}
+.admin-status{font:11px 'DM Mono',monospace;color:#8fffd1;min-height:16px;margin-top:12px}
+@media(max-width:600px){.admin-form{grid-template-columns:1fr}.admin-form label.full{grid-column:auto}.admin-modal{padding:18px}.projects-more{font-size:9px}}
+
+</style>
+</head>
+<body>
+<div class="noise"></div><canvas id="cosmos3d" aria-hidden="true"></canvas><div class="ambient"></div><canvas id="space"></canvas>
+<nav class="nav">
+  <a class="brand" href="#home">CO<span>S</span>MOS<span>.</span></a>
+  <div class="navlinks" id="navlinks"><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a><a href="#skills">EXPERTISE</a><a href="#contact">CONTACT</a></div>
+  <button class="menu" id="menu" aria-label="Toggle menu">MENU +</button>
+</nav>
+<main>
+<section class="hero" id="home">
+  <span class="orbit-label one">CREATIVE DEVELOPER / 001</span><span class="orbit-label two">SCROLL TO EXPLORE ↘</span>
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="pulse"></span> DIGITAL SPACE · PORTFOLIO 2026</div>
+    <h1>COSMOS<span>AN INTERACTIVE DEVELOPER UNIVERSE</span></h1>
+    <p>Ideas become interfaces. Curiosity becomes code. Welcome to my corner of the digital universe.</p>
+    <div class="hero-actions"><a class="btn primary" href="#projects">EXPLORE PROJECTS <span>↗</span></a><a class="btn" href="#about">DISCOVER MY WORLD <span>↓</span></a></div>
+  </div>
+  <div class="scrollhint">SCROLL TO EXPLORE</div>
+</section>
+
+<section class="content" id="about">
+  <div class="section-head reveal"><div><div class="kicker">01 / THE EXPLORER</div><h2>A LITTLE ABOUT<br>THE HUMAN.</h2></div><p>Behind every line of code is a question. Behind every project, a reason to explore.</p></div>
+  <div class="about-grid">
+    <div class="reveal"><div class="about-copy">I'm <em>J. Aandrin Jessica</em> — a computer science student, creative problem-solver and curious builder exploring the space where technology meets imagination.</div><p class="about-note">I enjoy turning complex ideas into useful digital experiences, experimenting with modern web technologies, and learning how intelligent systems can solve real-world problems. This portfolio is my little universe: still expanding, always exploring.</p></div>
+    <div class="orb-card reveal"><div class="orb"></div><div class="orb-caption"><span>FIG. 001 — THE CREATIVE MIND</span><span>IN MOTION</span></div></div>
+  </div>
+</section>
+
+<section class="content" id="projects">
+  <div class="section-head reveal"><div><div class="kicker">02 / SELECTED MISSIONS</div><h2>BUILT WITH<br>INTENTION.</h2></div><p>A selection of experiments and projects shaped by curiosity, code and a desire to make useful things.</p></div>
+  <div class="projects" id="projectsGrid" aria-live="polite"></div>
+  <div class="projects-more"><span class="mono" id="projectCount">04 PROJECTS</span><span class="mono">THE UNIVERSE IS ALWAYS EXPANDING ↗</span></div>
+</section>
+
+<section class="content" id="skills">
+  <div class="section-head reveal"><div><div class="kicker">03 / THE TOOLKIT</div><h2>TOOLS OF<br>THE TRADE.</h2></div><p>Technologies I work with, learn from and use to turn ideas into functioning experiences.</p></div>
+  <div class="skills-wrap reveal"><div class="skills">
+    <span class="skill featured">HTML5</span><span class="skill featured">CSS3</span><span class="skill featured">JavaScript</span><span class="skill featured">React</span><span class="skill">Java</span><span class="skill">Python</span><span class="skill">C / C++</span><span class="skill">Machine Learning</span><span class="skill">Deep Learning</span><span class="skill">MongoDB</span><span class="skill">SQL</span><span class="skill">Git & GitHub</span><span class="skill">UI / UX</span><span class="skill">Three.js</span>
+  </div></div>
+</section>
+
+<section class="content contact" id="contact">
+  <div class="contact-box reveal"><div class="kicker">04 / OPEN CHANNEL</div><h2>HAVE AN IDEA?<br>LET'S BUILD IT.</h2><p>Have a project, collaboration idea or simply want to talk about technology? I'd love to hear from you.</p><a class="btn primary" href="mailto:hello@example.com?subject=Let's%20connect">START A CONVERSATION ↗</a></div>
+</section>
+</main>
+<footer class="footer"><span>© 2026 COSMOS / J. AANDRIN JESSICA</span><span>DESIGNED TO EXPLORE · BUILT TO EVOLVE</span><a href="#home">BACK TO TOP ↑</a></footer>
+
+<button class="admin-launch" id="adminLaunch" type="button">✦ ADMIN MODE</button>
+<div class="modal-backdrop" id="adminBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="admin-modal">
+    <div class="modal-head"><div><div class="kicker">COSMOS CONTROL ROOM</div><h3 id="adminTitle">Manage your universe</h3></div><button class="close-modal" id="adminClose" aria-label="Close">✕</button></div>
+    <div class="admin-note">Add, edit or remove project cards. Changes are saved in this browser on this device. This single-file admin panel is a convenience feature, not secure authentication; do not store secrets here. Use Export to keep a backup.</div>
+    <form id="projectForm" class="admin-form">
+      <input type="hidden" id="editId">
+      <label>PROJECT NAME<input id="pName" required maxlength="50" placeholder="e.g. MedNova"></label>
+      <label>CATEGORY<input id="pCategory" required maxlength="60" placeholder="e.g. GENERATIVE AI"></label>
+      <label class="full">DESCRIPTION<textarea id="pDescription" required maxlength="260" placeholder="What does this project do?"></textarea></label>
+      <label>TECHNOLOGIES<input id="pTech" required placeholder="React, Python, MongoDB"></label>
+      <label>ICON / SYMBOL<input id="pIcon" maxlength="8" value="✦" placeholder="✦"></label>
+      <label>GITHUB URL (optional)<input id="pGithub" type="url" placeholder="https://github.com/..."></label>
+      <label>LIVE DEMO URL (optional)<input id="pDemo" type="url" placeholder="https://..."></label>
+      <label class="full">CONTACT EMAIL<input id="contactEmail" type="email" placeholder="yourname@example.com"></label>
+      <div class="full admin-buttons">
+        <button class="primary-admin" type="submit" id="saveProject">SAVE PROJECT</button>
+        <button type="button" id="resetForm">CLEAR FORM</button>
+        <button type="button" id="exportProjects">EXPORT BACKUP</button>
+        <button type="button" id="importProjects">IMPORT BACKUP</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </form>
+    <div class="admin-status" id="adminStatus" role="status"></div>
+    <div class="admin-list" id="adminList"></div>
+  </div>
+</div>
+
+<script>
+// Lightweight interactive starfield: works without a build step or backend.
+const canvas=document.getElementById('space'),ctx=canvas.getContext('2d');
+let w,h,dpr,stars=[],mouse={x:0,y:0};
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(180,Math.floor(w*h/6500))},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*1.5+.25,r:Math.random()*1.25+.25,p:Math.random()*Math.PI*2}))}
+function draw(t){ctx.clearRect(0,0,w,h);for(const s of stars){const tw=.45+.45*Math.sin(t*.0007+s.p);const x=s.x+(mouse.x-w/2)*s.z*.012,y=s.y+(mouse.y-h/2)*s.z*.012;ctx.beginPath();ctx.arc(x,y,s.r*s.z,0,Math.PI*2);ctx.fillStyle=`rgba(190,220,255,${tw*.65})`;ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});resize();requestAnimationFrame(draw);
+// Reveal sections as they enter view.
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+// Mobile navigation.
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+// COSMOS project manager: editable content is stored locally in this browser.
+const defaultProjects = [
+ {id:'autipredict',name:'AutiPredict',category:'AI / MACHINE LEARNING',description:'An early autism screening prototype exploring questionnaire-based insights and machine-learning models to support preliminary awareness.',tech:['Python','Machine Learning','OpenCV'],icon:'✳',github:'',demo:''},
+ {id:'aerotrack',name:'AeroTrack',category:'WEB / ENGINEERING',description:'An aviation-focused project concept exploring aircraft data, monitoring workflows and a connected engineering dashboard.',tech:['React','FastAPI','Databases'],icon:'⌁',github:'',demo:''},
+ {id:'proxispeak',name:'ProxiSpeak',category:'GEOSPATIAL / WEB',description:'A geospatial proximity audio ecosystem concept combining location-aware exploration with user-contributed audio experiences.',tech:['JavaScript','Maps','Web Audio'],icon:'◎',github:'',demo:''},
+ {id:'adversex',name:'AdverseX',category:'DATA / DRUG SAFETY',description:'A NoSQL data platform concept focused on organizing adverse drug reaction information to support drug-safety analysis.',tech:['MongoDB','Data Analytics','Python'],icon:'⌘',github:'',demo:''}
+];
+const STORE_KEY='cosmos-projects-v1', EMAIL_KEY='cosmos-contact-email-v1';
+let projects;
+try{const saved=localStorage.getItem(STORE_KEY);projects=saved?JSON.parse(saved):defaultProjects}catch(e){projects=defaultProjects}
+if(!Array.isArray(projects))projects=defaultProjects;
+const grid=document.getElementById('projectsGrid'),count=document.getElementById('projectCount');
+const safe=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify(projects));return true}catch(e){setStatus('Could not save: browser storage may be unavailable.');return false}}
+function renderProjects(){
+ grid.innerHTML=projects.map((p,i)=>`<article class="project reveal visible">
+ <div class="project-top"><span>MISSION ${String(i+1).padStart(3,'0')}</span><span>${safe(p.category)}</span></div>
+ <div class="project-icon">${safe(p.icon||'✦')}</div><h3>${safe(p.name)}</h3><p>${safe(p.description)}</p>
+ <div class="tags">${(Array.isArray(p.tech)?p.tech:[]).map(t=>`<span class="tag">${safe(t)}</span>`).join('')}</div>
+ <div class="project-actions">${p.github?`<a class="project-action" href="${safe(p.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GH</a>`:''}${p.demo?`<a class="project-action" href="${safe(p.demo)}" target="_blank" rel="noopener noreferrer" aria-label="Live demo">↗</a>`:''}</div>
+ </article>`).join('');
+ count.textContent=String(projects.length).padStart(2,'0')+' PROJECTS';
+}
+renderProjects();
+
+const backdrop=document.getElementById('adminBackdrop'),form=document.getElementById('projectForm');
+const statusEl=document.getElementById('adminStatus');
+function setStatus(msg){statusEl.textContent=msg}
+function openAdmin(){backdrop.classList.add('open');renderAdminList();document.getElementById('contactEmail').value=localStorage.getItem(EMAIL_KEY)||''}
+function closeAdmin(){backdrop.classList.remove('open')}
+document.getElementById('adminLaunch').addEventListener('click',openAdmin);
+document.getElementById('adminClose').addEventListener('click',closeAdmin);
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeAdmin()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAdmin()});
+function resetForm(){form.reset();document.getElementById('editId').value='';document.getElementById('pIcon').value='✦';document.getElementById('saveProject').textContent='SAVE PROJECT'}
+document.getElementById('resetForm').addEventListener('click',resetForm);
+function renderAdminList(){
+ const list=document.getElementById('adminList');
+ list.innerHTML='<div class="kicker">CURRENT PROJECTS</div>'+projects.map(p=>`<div class="admin-list-item"><span>${safe(p.name)} <small>— ${safe(p.category)}</small></span><span><button type="button" data-edit="${safe(p.id)}">EDIT</button><button type="button" data-delete="${safe(p.id)}">DELETE</button></span></div>`).join('');
+ list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editProject(b.dataset.edit)));
+ list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteProject(b.dataset.delete)));
+}
+function editProject(id){
+ const p=projects.find(x=>x.id===id);if(!p)return;
+ document.getElementById('editId').value=p.id;document.getElementById('pName').value=p.name;
+ document.getElementById('pCategory').value=p.category;document.getElementById('pDescription').value=p.description;
+ document.getElementById('pTech').value=(p.tech||[]).join(', ');document.getElementById('pIcon').value=p.icon||'✦';
+ document.getElementById('pGithub').value=p.github||'';document.getElementById('pDemo').value=p.demo||'';
+ document.getElementById('saveProject').textContent='UPDATE PROJECT';setStatus('Editing '+p.name);
+ document.querySelector('.admin-modal').scrollTo({top:0,behavior:'smooth'});
+}
+function deleteProject(id){
+ const p=projects.find(x=>x.id===id);if(!p||!confirm('Delete "'+p.name+'"?'))return;
+ projects=projects.filter(x=>x.id!==id);saveData();renderProjects();renderAdminList();setStatus('Project deleted.');
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=document.getElementById('editId').value||('project-'+Date.now());
+ const project={id,name:document.getElementById('pName').value.trim(),category:document.getElementById('pCategory').value.trim().toUpperCase(),description:document.getElementById('pDescription').value.trim(),tech:document.getElementById('pTech').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,8),icon:document.getElementById('pIcon').value.trim()||'✦',github:document.getElementById('pGithub').value.trim(),demo:document.getElementById('pDemo').value.trim()};
+ const existing=projects.findIndex(x=>x.id===id);if(existing>=0)projects[existing]=project;else projects.push(project);
+ const email=document.getElementById('contactEmail').value.trim();if(email)localStorage.setItem(EMAIL_KEY,email);else localStorage.removeItem(EMAIL_KEY);
+ if(saveData()){renderProjects();renderAdminList();resetForm();updateContactLink();setStatus('Saved! Your project universe has been updated.')}
+});
+document.getElementById('exportProjects').addEventListener('click',()=>{
+ const payload={projects,contactEmail:localStorage.getItem(EMAIL_KEY)||''};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='cosmos-projects-backup.json';a.click();URL.revokeObjectURL(url);setStatus('Backup exported.');
+});
+document.getElementById('importProjects').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.projects;
+ if(!Array.isArray(incoming)||!incoming.every(p=>p&&p.name&&p.description))throw new Error('Invalid project backup');
+ if(!confirm('Replace the current project list with '+incoming.length+' imported projects?'))return;
+ projects=incoming.map((p,i)=>({...p,id:String(p.id||('imported-'+i)),tech:Array.isArray(p.tech)?p.tech:[]}));
+ if(data.contactEmail)localStorage.setItem(EMAIL_KEY,data.contactEmail);
+ saveData();renderProjects();renderAdminList();setStatus('Backup imported successfully.');
+ }catch(err){setStatus('Import failed: '+err.message)}finally{e.target.value=''}
+});
+// Contact link uses the email configured in Admin Mode. Configure it once there.
+const contactLink=document.querySelector('.contact-box a[href^="mailto:"]');
+function updateContactLink(){
+ const email=localStorage.getItem(EMAIL_KEY)||'';
+ if(email){contactLink.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent("Let's connect");contactLink.removeAttribute('aria-disabled')}
+ else{contactLink.href='#contact';contactLink.addEventListener('click',e=>{e.preventDefault();openAdmin();setStatus('Add your email in the Contact Email field, then save a project to activate this button.')},{once:true});contactLink.title='Set your email in Admin Mode first'}
+}
+updateContactLink();
+
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas = document.getElementById('cosmos3d');
+if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  try {
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 12);
+
+    scene.add(new THREE.AmbientLight(0x9abaff, 1.15));
+    const cyanLight = new THREE.PointLight(0x66eaff, 28, 35);
+    cyanLight.position.set(4, 3, 5);
+    scene.add(cyanLight);
+    const violetLight = new THREE.PointLight(0x9474ff, 22, 30);
+    violetLight.position.set(-5, -2, 2);
+    scene.add(violetLight);
+
+    const universe = new THREE.Group();
+    scene.add(universe);
+
+    // A luminous, slowly rotating central planet.
+    const planetGeometry = new THREE.IcosahedronGeometry(2.05, 5);
+    const planetMaterial = new THREE.MeshStandardMaterial({
+      color: 0x253b83, metalness: 0.72, roughness: 0.28,
+      emissive: 0x17265e, emissiveIntensity: 0.5, flatShading: false
+    });
+    const planet = new THREE.Mesh(planetGeometry, planetMaterial);
+    planet.position.set(2.8, 0.05, -2.2);
+    universe.add(planet);
+
+    // Fine wireframe shell gives the planet a sci-fi, engineered surface.
+    const shell = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(2.12, 2),
+      new THREE.MeshBasicMaterial({ color: 0x80eaff, wireframe: true, transparent: true, opacity: 0.17 })
+    );
+    shell.position.copy(planet.position);
+    universe.add(shell);
+
+    const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x86eaff, transparent: true, opacity: 0.48 });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.012, 8, 180), ringMaterial);
+    ring.position.copy(planet.position);
+    ring.rotation.set(1.05, 0.28, -0.25);
+    universe.add(ring);
+    const ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(3.18, 0.006, 6, 180),
+      new THREE.MeshBasicMaterial({ color: 0xa58bff, transparent: true, opacity: 0.32 })
+    );
+    ring2.position.copy(planet.position);
+    ring2.rotation.set(1.05, 0.28, -0.25);
+    universe.add(ring2);
+
+    // Distant star particles.
+    const starCount = 1250;
+    const starPositions = new Float32Array(starCount * 3);
+    const starSizes = new Float32Array(starCount);
+    for (let i = 0; i < starCount; i++) {
+      starPositions[i * 3] = (Math.random() - 0.5) * 38;
+      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 24;
+      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 24 - 4;
+      starSizes[i] = Math.random();
+    }
+    const starGeometry = new THREE.BufferGeometry();
+    starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    const starMaterial = new THREE.PointsMaterial({
+      color: 0xb7d8ff, size: 0.035, transparent: true, opacity: 0.8,
+      sizeAttenuation: true, depthWrite: false
+    });
+    const stars = new THREE.Points(starGeometry, starMaterial);
+    scene.add(stars);
+
+    // Floating geometric artifacts add depth without competing with text.
+    const artifacts = new THREE.Group();
+    universe.add(artifacts);
+    const shapes = [
+      new THREE.OctahedronGeometry(0.42, 0),
+      new THREE.TetrahedronGeometry(0.34, 0),
+      new THREE.IcosahedronGeometry(0.28, 1),
+      new THREE.DodecahedronGeometry(0.3, 0)
+    ];
+    const materials = [
+      new THREE.MeshStandardMaterial({ color: 0x75e7ff, metalness: 0.8, roughness: 0.22, emissive: 0x10334a, emissiveIntensity: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: 0xa58bff, metalness: 0.7, roughness: 0.25, emissive: 0x28134a, emissiveIntensity: 0.45 }),
+      new THREE.MeshStandardMaterial({ color: 0xff8bc7, metalness: 0.65, roughness: 0.3, emissive: 0x40152c, emissiveIntensity: 0.4 })
+    ];
+    const floaters = [];
+    for (let i = 0; i < 17; i++) {
+      const mesh = new THREE.Mesh(shapes[i % shapes.length], materials[i % materials.length]);
+      mesh.position.set((Math.random() - 0.5) * 17, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 8 - 1);
+      mesh.scale.setScalar(0.55 + Math.random() * 1.15);
+      mesh.userData.phase = Math.random() * Math.PI * 2;
+      mesh.userData.speed = 0.25 + Math.random() * 0.5;
+      artifacts.add(mesh);
+      floaters.push(mesh);
+    }
+
+    const pointer = { x: 0, y: 0 };
+    window.addEventListener('pointermove', e => {
+      pointer.x = (e.clientX / window.innerWidth - 0.5) * 2;
+      pointer.y = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      planet.rotation.y = t * 0.11;
+      planet.rotation.x = Math.sin(t * 0.16) * 0.08;
+      shell.rotation.copy(planet.rotation);
+      ring.rotation.z = -0.25 + Math.sin(t * 0.13) * 0.06;
+      ring2.rotation.z = ring.rotation.z;
+      stars.rotation.y = t * 0.003;
+      artifacts.rotation.y = t * 0.025;
+      floaters.forEach((mesh, i) => {
+        mesh.rotation.x += 0.002 * mesh.userData.speed;
+        mesh.rotation.y += 0.003 * mesh.userData.speed;
+        mesh.position.y += Math.sin(t * mesh.userData.speed + mesh.userData.phase) * 0.0009;
+      });
+      universe.rotation.y += (pointer.x * 0.055 - universe.rotation.y) * 0.018;
+      universe.rotation.x += (-pointer.y * 0.035 - universe.rotation.x) * 0.018;
+      camera.position.x += (pointer.x * 0.22 - camera.position.x) * 0.015;
+      camera.position.y += (-pointer.y * 0.15 - camera.position.y) * 0.015;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }, { passive: true });
+  } catch (error) {
+    console.warn('COSMOS 3D background could not initialize; the starfield fallback remains active.', error);
+  }
+}
+</script>
+
+</body>
+</html>
